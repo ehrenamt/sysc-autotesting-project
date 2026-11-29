@@ -103,7 +103,7 @@ public class DateHelperTest {
      */
     @ParameterizedTest
     @JsonClasspathSource("DateFormatTestCases.json")
-    void testMetamorphicParseDateSymmetry_1(
+    void testMetamorphicParseDateSymmetry(
         @Property("dateStr") String seed,
         @Property("expectedFormat") String expectedFormat
     ) {
@@ -134,7 +134,7 @@ public class DateHelperTest {
      * on the seed and the followup should be equal.
      */
     @Test
-    void testMetamorphicTimeOnlyConstant_1() {
+    void testMetamorphicTimeOnlyConstant() {
 
         // seed
         Calendar cal = Calendar.getInstance();
@@ -163,7 +163,7 @@ public class DateHelperTest {
      * and the followup should NOT be equal.
      */
     @Test
-    void testMetamorphicDateTimeOnlyChange_1() {
+    void testMetamorphicDateTimeOnlyChange() {
 
         // seed
 
@@ -186,7 +186,7 @@ public class DateHelperTest {
      * Passing an initial date D1 to getDateOnly()
      */
     @Test
-    void testMetamorphicDateOnlyConstant_1() {
+    void testMetamorphicDateOnlyConstant() {
 
         // seed case
 
@@ -220,7 +220,7 @@ public class DateHelperTest {
      * Passing an initial date D1 to getDateOnly()
      */
     @Test
-    void testMetamorphicDateAndTimeChange_1() {
+    void testMetamorphicDateAndTimeChange() {
 
         // seed case
 
@@ -257,7 +257,7 @@ public class DateHelperTest {
      * s1 and s2 and s1 and the followup should NOT be equal.
      */
     @Test
-    void testMetamorphicMinutesDiffChange_1() {
+    void testMetamorphicMinutesDiffChange() {
 
         DateFormats format = DateFormats.S_YYYYMMDDHHMMSSA_N;
 
@@ -293,7 +293,7 @@ public class DateHelperTest {
      * and then on {f1, f2} should be equal.
      */
     @Test
-    void testMetamorphicMinutesDiffLinear_1() {
+    void testMetamorphicMinutesDiffLinear() {
 
         DateFormats format = DateFormats.S_YYYYMMDDHHMMSSA_N;
 
@@ -355,7 +355,7 @@ public class DateHelperTest {
 
 
     @Test
-    void testMetamorphicDateFromDaysDiffSymmetry_1() {
+    void testMetamorphicDateFromDaysDiffSymmetry() {
 
         DateFormats format = DateFormats.D_DDMMyy_N;
 
@@ -378,21 +378,35 @@ public class DateHelperTest {
     }
 
 
-    // Edge case: precisesly before midnight
+    /*
+     * Testing for a constant relation:
+     * The seed is the result of calling getToday().
+     * The folow-up is calling getTomorrow(), followed by another call to
+     * getToday(). If the two calls of getToday are equal, then the difference
+     * between the seed and the result of getTomorrow() is exactly 1.
+     *
+     * The secondary call to getToday() as a follow-up is to guard against the
+     * edge case in which the day changes during the execution of this test.
+     */
     @Test
-    void testMetamorphicTodayTomorrowDiffConstant_1() {
+    void testMetamorphicTodayTomorrowDiffConstant() {
 
         DateFormats format = DateFormats.S_DDMMyy;
 
         String today = DateHelper.getToday();
         String tomorrow = DateHelper.getTomorrow();
+        String todayAfter = DateHelper.getToday();
+
+        while (!today.equals(todayAfter)) {
+            today = DateHelper.getToday();
+            tomorrow = DateHelper.getTomorrow();
+            todayAfter = DateHelper.getToday();
+        }
 
         int diff = 1;
 
         Long followupDiff =
             DateHelper.getDaysBetweenTwoDate(tomorrow, today, format);
-
-        System.out.println(followupDiff);
 
         assertNotEquals(today, tomorrow);
         assertEquals(Long.valueOf(diff), followupDiff);
@@ -427,9 +441,11 @@ public class DateHelperTest {
         assertEquals(todayDate, followDate);
     }
 
+
     // -------------------------------------------------------------------------
     //                          Combinatorial Tests
     // -------------------------------------------------------------------------
+
 
     @ParameterizedTest
     @JsonClasspathSource("getDateOnly0-combinatorial.json")
@@ -513,9 +529,14 @@ public class DateHelperTest {
     // - getTomorrow()
 
 
+    // -------------------------------------------------------------------------
+    //                      Category-Partition Testing
+    // -------------------------------------------------------------------------
+
+
     @ParameterizedTest
     @JsonClasspathSource("getMinutesBetweenTwoDates-combinatorial.json")
-    public void testCombinatorialGetMinutesBetweenTwoDates(
+    public void testCategoryPartitionGetMinutesBetweenTwoDates(
         @org.junitpioneer.jupiter.json.Property("old") String old,
         @org.junitpioneer.jupiter.json.Property("newDate") String newDate,
         @org.junitpioneer.jupiter.json.Property("dateFormats")
@@ -526,9 +547,4 @@ public class DateHelperTest {
         assertEquals(old, old);
 
     }
-
-    // -------------------------------------------------------------------------
-    //                      Category-Partition Testing
-    // -------------------------------------------------------------------------
-
 }
