@@ -25,5 +25,14 @@
         "out_relation": [
         ],
         "throws": ["ArithmeticException"]
+    },
+    "main": {
+        "function_name": "main",
+        "argtypes" : {
+            "a": "DoubleString",
+            "b": "DoubleString",
+            "c": "DoubleString"
+        },
+        "throws": ["ArithmeticException"]
     }
 }
