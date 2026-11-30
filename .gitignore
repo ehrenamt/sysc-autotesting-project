@@ -5,15 +5,14 @@ tools
 # project-specific directories and files
 .idea
 .venv
-draft*
 temp
-tempsrc
 
 # project-specific but for compilation
 local.properties
 gradle.properties
 
 # Java and Python outputs
+__pycache__
 build
 src/test/resources/*partition.json
 src/test/resources/*combinatorial.json
@@ -21,3 +20,4 @@ src/test/resources/*combinatorial.json
 
 # other
 code.iml
+TODO.txt
