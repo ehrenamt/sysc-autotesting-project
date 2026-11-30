@@ -31,8 +31,6 @@ public class QuadraticCombinatorialTest {
     //                          Combinatorial Tests
     // -------------------------------------------------------------------------
 
-
-    // TODO Complete
     @ParameterizedTest
     @JsonClasspathSource("main-combinatorial.json")
     public void testCombinatorialMain(
@@ -40,7 +38,6 @@ public class QuadraticCombinatorialTest {
         @org.junitpioneer.jupiter.json.Property("b") String b,
         @org.junitpioneer.jupiter.json.Property("c") String c
     ) {
-
 
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         PrintStream printStream = new PrintStream(baos);

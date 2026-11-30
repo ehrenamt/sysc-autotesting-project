@@ -31,7 +31,6 @@ public class QuadraticCategoryPartitionTest {
     //                          Category-Patition Tests
     // -------------------------------------------------------------------------
 
-
     @ParameterizedTest
     @JsonClasspathSource("main-category-partition.json")
     public void testCategoryPartitionMain(
