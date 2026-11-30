@@ -34,12 +34,11 @@ public class QuadraticCategoryPartitionTest {
 
     @ParameterizedTest
     @JsonClasspathSource("main-category-partition.json")
-    public void testCombinatorialMain(
+    public void testCategoryPartitionMain(
         @org.junitpioneer.jupiter.json.Property("a") String a,
         @org.junitpioneer.jupiter.json.Property("b") String b,
         @org.junitpioneer.jupiter.json.Property("c") String c
     ) {
-
 
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         PrintStream printStream = new PrintStream(baos);
@@ -143,10 +142,9 @@ public class QuadraticCategoryPartitionTest {
         }
     }
 
-    // TODO Imaginary roots
     @ParameterizedTest
     @JsonClasspathSource("solveQuadratic-category-partition.json")
-    public void testCombinatorialSolveQuadratic(
+    public void testCategoryPartitionQuadratic(
         @org.junitpioneer.jupiter.json.Property("a") double a,
         @org.junitpioneer.jupiter.json.Property("b") double b,
         @org.junitpioneer.jupiter.json.Property("c") double c
@@ -173,8 +171,74 @@ public class QuadraticCategoryPartitionTest {
 
             if (discrmin < 0) {
 
-                System.out.println(discrmin);
-                assertTrue(outputString.contains("i"));
+                double sqrt = Math.sqrt(-1 * discrmin);
+                double expectedReal = (-1*b)/(2*a);
+                double expectedImaginary = sqrt/(2*a);
+
+                double actualReal = Double.NaN;
+                double actualImaginary = Double.NaN;
+
+                for (String line : baos.toString().split("\\R")) {
+                    String[] parts = line.split("=", 2);
+
+                    String right = parts[1].trim();
+                    assertTrue(right.contains("i"));
+
+                    right = right.substring(0, right.length() - 1);
+
+                    // this is specifically checking if the imaginary part
+                    // is negative or positive
+                    int sign = right.lastIndexOf("+");
+
+                    if (sign >= 0) {
+
+                        // if there is a space, we expect a real portion
+                        if (right.contains(" ")) {
+
+                            actualReal = Double.parseDouble(
+                                right.substring(0, sign).trim()
+                            );
+                            actualImaginary = Double.parseDouble(
+                                right.substring(sign + 1).trim()
+                            );
+
+                        } else { // only an imaginary, positive or negative
+                            actualImaginary = Double.parseDouble(right.trim());
+                        }
+
+                    } else {
+
+                        if (right.contains(" ")) {
+
+                            String[] negParts = right.trim().split("\\s+");
+
+                            String rString = negParts[0];
+                            String iString = negParts[negParts.length - 1];
+
+                            actualReal = Double.parseDouble(rString);
+                            actualImaginary = Double.parseDouble(iString);
+
+                        } else {
+                            actualImaginary = Double.parseDouble(right.trim());
+                        }
+                    }
+                } // end main for
+
+                // guard in case there is no real aspect
+                if (!Double.isNaN(actualReal) && !(expectedReal == 0.0)) {
+                    boolean realWithinError =
+                        Math.abs(actualReal - expectedReal) < ERROR ? true : false;
+
+                        // System.out.println(actualReal);
+                        // System.out.println(actualImaginary);
+
+                    assertTrue(realWithinError);
+                }
+
+                boolean imaginaryWithinError =
+                    Math.abs(actualImaginary - expectedImaginary) < ERROR ? true : false;
+
+                assertTrue(imaginaryWithinError);
 
             } else {
                 double sqrt = Math.sqrt(discrmin);
@@ -203,20 +267,20 @@ public class QuadraticCategoryPartitionTest {
                 }
 
                 if (!Double.isNaN(actualx1)) {
-                    boolean x1WithinError =
+                    boolean x1WithinErr =
                         Math.abs(actualx1 - expectedx1) < ERROR ? true : false;
 
-                    System.out.println(actualx1);
-                    System.out.println(expectedx1);
+                    // System.out.println(actualx1);
+                    // System.out.println(expectedx1);
 
-                    assertTrue(x1WithinError);
+                    assertTrue(x1WithinErr);
                 }
 
                 if (!Double.isNaN(actualx2)) {
-                    boolean x2WithinError =
+                    boolean x2WithinErr =
                         Math.abs(actualx2 - expectedx2) < ERROR ? true : false;
 
-                    assertTrue(x2WithinError);
+                    assertTrue(x2WithinErr);
                 }
             }
 
