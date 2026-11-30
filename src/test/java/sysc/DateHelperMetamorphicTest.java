@@ -38,7 +38,7 @@ import sysc.DateHelper.DateFormats;
 import static sysc.DateHelper.parseDate;
 
 
-public class DateHelperTest {
+public class DateHelperMetamorphicTest {
 
 
     // -------------------------------------------------------------------------
@@ -53,7 +53,7 @@ public class DateHelperTest {
      * DateFormats which contain a date but not a time.
      */
     @Test
-    void testMetamorphicDateFormatSymmetry_1() {
+    void testMetamorphicDateFormatSymmetry() {
 
         long seedTimestamp = 1_792_535_420_000L;
 
@@ -327,7 +327,7 @@ public class DateHelperTest {
 
 
     @Test
-    void testMetamorphicHoursDiffChange_1() {
+    void testMetamorphicHoursDiffChange() {
 
         DateFormats format = DateFormats.S_YYYYMMDDHHMMSSA_N;
 
@@ -439,112 +439,5 @@ public class DateHelperTest {
         String followDate = DateHelper.getDateOnly(parsedTimeStamp.getTime());
 
         assertEquals(todayDate, followDate);
-    }
-
-
-    // -------------------------------------------------------------------------
-    //                          Combinatorial Tests
-    // -------------------------------------------------------------------------
-
-
-    @ParameterizedTest
-    @JsonClasspathSource("getDateOnly0-combinatorial.json")
-    public void testCombinatorialGetDateOnlyLong(
-        @org.junitpioneer.jupiter.json.Property("time") long time
-    ) {
-
-        String expectedTime = Instant.ofEpochMilli(time)
-            .atZone(ZoneId.systemDefault())
-            .format(DateTimeFormatter.ofPattern(
-                "dd/MM/yyyy", Locale.getDefault()
-            ));
-
-        String actualTime = DateHelper.getDateOnly(time);
-
-        assertEquals(actualTime, expectedTime);
-    }
-
-
-    // TODO check why cannot accept String
-    // @ParameterizedTest
-    // @JsonClasspathSource("getDateOnly1-combinatorial.json")
-    // public void testCombinatorialGetDateOnlyString(
-    //     @org.junitpioneer.jupiter.json.Property("time") String time
-    // ) {
-    //
-    //     Long timeLong = Long.parseLong(time);
-    //     String expectedTime = Instant.ofEpochMilli(timeLong)
-    //         .atZone(ZoneId.systemDefault())
-    //         .format(DateTimeFormatter.ofPattern(
-    //             "dd/MM/yyyy", Locale.getDefault()
-    //         ));
-    //
-    //     String actualTime = DateHelper.getDateOnly(time);
-    //
-    //     assertEquals(actualTime, expectedTime);
-    // }
-
-
-    @ParameterizedTest
-    @JsonClasspathSource("getDateAndTime0-combinatorial.json")
-    public void testCombinatorialGetDateAndTimeLong(
-        @org.junitpioneer.jupiter.json.Property("time") long time
-    ) {
-
-        String expectedDateTime = Instant.ofEpochMilli(time)
-            .atZone(ZoneId.systemDefault())
-            .format(DateTimeFormatter.ofPattern(
-                "dd/MM/yyyy, hh:mm a", Locale.getDefault()
-            ));
-
-        String actualDateTime = DateHelper.getDateAndTime(time);
-
-        assertEquals(actualDateTime, expectedDateTime);
-    }
-
-
-    // @ParameterizedTest
-    // @JsonClasspathSource("getDateAndTime1-combinatorial.json")
-    // public void testCombinatorialGetDateAndTimeString(
-    //     @org.junitpioneer.jupiter.json.Property("time") String time
-    // ) {
-    //
-    //     String expectedDateTime = Instant.ofEpochMilli(Long.parseLong(time))
-    //         .atZone(ZoneId.systemDefault())
-    //         .format(DateTimeFormatter.ofPattern(
-    //             "dd/MM/yyyy, hh:mm a", Locale.getDefault()
-    //         ));
-    //
-    //     String actualDateTime = DateHelper.getDateAndTime(time);
-    //
-    //     assertEquals(actualDateTime, expectedDateTime);
-    // }
-
-    // These are all the tests for combinatorial testing; we could not target
-    // methods with 0 parameters with combinatorial testing as there are no
-    // combinations to generate.
-    // This leaves out the following methds:
-    // - getTodayWithTime()
-    // - getToday()
-    // - getTomorrow()
-
-
-    // -------------------------------------------------------------------------
-    //                      Category-Partition Testing
-    // -------------------------------------------------------------------------
-
-
-    @ParameterizedTest
-    @JsonClasspathSource("getMinutesBetweenTwoDates-combinatorial.json")
-    public void testCategoryPartitionGetMinutesBetweenTwoDates(
-        @org.junitpioneer.jupiter.json.Property("old") String old,
-        @org.junitpioneer.jupiter.json.Property("newDate") String newDate,
-        @org.junitpioneer.jupiter.json.Property("dateFormats")
-        DateFormats dateFormats
-    ) {
-
-        // temp
-        assertEquals(old, old);
-
     }
 }

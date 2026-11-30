@@ -16,121 +16,13 @@ import java.util.Arrays;
 // JUnit imports
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.api.Test;
-import org.junitpioneer.jupiter.json.JsonClasspathSource;
-import org.junitpioneer.jupiter.json.Property;
 
 
-public class QuadraticTest {
+public class QuadraticMetamorphicTest {
 
     // threshold from Quadratic.java
     private static final double ERROR = 0.00000001;
-
-    // -------------------------------------------------------------------------
-    //                          Combinatorial Tests
-    // -------------------------------------------------------------------------
-
-
-    // TODO Complete
-    // @ParameterizedTest
-    // @JsonClasspathSource("main-combinatorial.json")
-    // public void testCombinatorialMain(
-    //     @org.junitpioneer.jupiter.json.Property("a") String a,
-    //     @org.junitpioneer.jupiter.json.Property("b") String b,
-    //     @org.junitpioneer.jupiter.json.Property("c") String c
-    // ) {
-    //
-    //     ByteArrayInputStream bais = new ByteArrayInputStream(
-    //         "1\n-3\n2\nn\n".getBytes(StandardCharsets.UTF_8)
-    //     );
-    //
-    //     String mainStringArgs = String.join(
-    //         System.lineSeparator(), a, b, c, "quit", ""
-    //     );
-    //
-    // }
-
-    // TODO Imaginary roots
-    @ParameterizedTest
-    @JsonClasspathSource("solveQuadratic-combinatorial.json")
-    public void testCombinatorialSolveQuadratic(
-        @org.junitpioneer.jupiter.json.Property("a") double a,
-        @org.junitpioneer.jupiter.json.Property("b") double b,
-        @org.junitpioneer.jupiter.json.Property("c") double c
-    ) {
-
-        try {
-
-            ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            PrintStream printStream = new PrintStream(baos);
-            PrintStream old = System.out;
-
-            System.setOut(printStream);
-
-            // reason for calling this first is that it will throw for
-            // bad values, and we don't need to error-check the oracle for this
-            Quadratic.solveQuadratic(a, b, c);
-
-            double discrmin = b*b - (4 * a * c);
-
-            if (discrmin < 0) {
-
-                assertTrue(true);
-
-            } else {
-                double sqrt = Math.sqrt(discrmin);
-                double q = (-0.5) * (b + Math.signum(b)*sqrt);
-                double expectedx1 = (Double) q / a;
-                double expectedx2 = (Double) c / q;
-
-                String formattedx1 = String.valueOf(expectedx1);
-                String formattedx2 = String.valueOf(expectedx2);
-
-                double actualx1 = Double.NaN;
-                double actualx2 = Double.NaN;
-
-                for (String line : baos.toString().split("\\R")) {
-                    String[] parts = line.split("=", 2);
-                    if (parts.length == 2) {
-                        double value = Double.parseDouble(parts[1].trim());
-                        if (parts[0].trim().equals("x1")) {
-                            actualx1 = value;
-                        } else if (parts[0].trim().equals("x2")) {
-                            actualx2 = value;
-                        }
-                    }
-                }
-
-                if (!Double.isNaN(actualx1)) {
-                    boolean x1WithinError =
-                        Math.abs(actualx1 - expectedx1) < ERROR ? true : false;
-
-                    // assertTrue(baos.toString().contains(formattedx1));
-                    // assertTrue(baos.toString().contains(formattedx2));
-                    assertTrue(x1WithinError);
-                }
-
-                if (!Double.isNaN(actualx2)) {
-                    boolean x2WithinError =
-                        Math.abs(actualx2 - expectedx2) < ERROR ? true : false;
-
-                    assertTrue(x2WithinError);
-                }
-            }
-
-            System.out.flush();
-            System.setOut(old);
-
-        } catch (Exception thrownException) {
-            assertEquals(
-                ArithmeticException.class,
-                thrownException.getClass(),
-                "Threw incorrect exception or otherwise."
-            );
-        }
-    }
-
 
     // -------------------------------------------------------------------------
     //                          Metamorphic Tests
@@ -163,7 +55,7 @@ public class QuadraticTest {
         PrintStream oldOut = System.out;
 
         String mainStringArgs = String.join(
-            System.lineSeparator(), aSeedStr, bSeedStr, cSeedStr, "quit", ""
+            System.lineSeparator(), aSeedStr, bSeedStr, cSeedStr, "n", ""
         );
 
         InputStream old = System.in;
@@ -215,7 +107,7 @@ public class QuadraticTest {
 
         String mainFollowUpArgs = String.join(
             System.lineSeparator(),
-            aFollowStr, bFollowStr, cFollowStr, "quit", ""
+            aFollowStr, bFollowStr, cFollowStr, "n", ""
         );
 
         ByteArrayInputStream baisFollowUp = new ByteArrayInputStream(
@@ -293,7 +185,7 @@ public class QuadraticTest {
         PrintStream oldOut = System.out;
 
         String mainStringArgs = String.join(
-            System.lineSeparator(), aSeedStr, bSeedStr, cSeedStr, "quit", ""
+            System.lineSeparator(), aSeedStr, bSeedStr, cSeedStr, "n", ""
         );
 
         InputStream old = System.in;
@@ -310,6 +202,8 @@ public class QuadraticTest {
 
         double x1Seed = Double.NaN;
         double x2Seed = Double.NaN;
+
+        String entireOutputSeed = baos.toString();
 
         // this needs to be slightly different from the
         for (String line : baos.toString().split("\\R")) {
@@ -345,7 +239,7 @@ public class QuadraticTest {
 
         String mainFollowUpArgs = String.join(
             System.lineSeparator(),
-            aFollowStr, bFollowStr, cFollowStr, "quit", ""
+            aFollowStr, bFollowStr, cFollowStr, "n", ""
         );
 
         ByteArrayInputStream baisFollowUp = new ByteArrayInputStream(
@@ -359,6 +253,8 @@ public class QuadraticTest {
 
         double x1FollowUp = Double.NaN;
         double x2FollowUp = Double.NaN;
+
+        String entireOutputFollowUp = baos.toString();
 
         for (String line : baos.toString().split("\\R")) {
             String[] parts = line.split("=", 2);
@@ -382,8 +278,16 @@ public class QuadraticTest {
         System.setIn(old);
         System.setOut(oldOut);
 
+        System.out.println(entireOutputSeed);
+        System.out.println(entireOutputFollowUp);
+
         assertEquals(x1Seed, x1FollowUp);
         assertEquals(x2Seed, x2FollowUp);
+        assertEquals(entireOutputSeed,
+            entireOutputFollowUp,
+            "Outputs messages (welcome and goodbye and format) were not" +
+            "identical when roots were identical."
+        );
 
     }
 
@@ -404,6 +308,7 @@ public class QuadraticTest {
     @Test
     void testMetamorphicXShift() {
 
+        // seed
         double aSeed = 1;
         double bSeed = -4;
         double cSeed = 3;
@@ -420,7 +325,7 @@ public class QuadraticTest {
         try {
 
             String mainStringArgs = String.join(
-                System.lineSeparator(), aSeedStr, bSeedStr, cSeedStr, "quit", ""
+                System.lineSeparator(), aSeedStr, bSeedStr, cSeedStr, "n", ""
             );
 
             ByteArrayInputStream baisSeed = new ByteArrayInputStream(
@@ -471,7 +376,7 @@ public class QuadraticTest {
 
             String mainFollowUpArgs = String.join(
                 System.lineSeparator(),
-                aFollowStr, bFollowStr, cFollowStr, "quit", ""
+                aFollowStr, bFollowStr, cFollowStr, "n", ""
             );
 
             ByteArrayInputStream baisFollowUp = new ByteArrayInputStream(
