@@ -11,6 +11,9 @@ import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 
 // JUnit imports
@@ -30,6 +33,7 @@ public class QuadraticCategoryPartitionTest {
     // -------------------------------------------------------------------------
     //                          Category-Patition Tests
     // -------------------------------------------------------------------------
+
 
     @ParameterizedTest
     @JsonClasspathSource("main-category-partition.json")
@@ -143,7 +147,7 @@ public class QuadraticCategoryPartitionTest {
 
     @ParameterizedTest
     @JsonClasspathSource("solveQuadratic-category-partition.json")
-    public void testCategoryPartitionQuadratic(
+    public void testCategoryPartitionSolveQuadratic(
         @org.junitpioneer.jupiter.json.Property("a") double a,
         @org.junitpioneer.jupiter.json.Property("b") double b,
         @org.junitpioneer.jupiter.json.Property("c") double c
@@ -165,6 +169,8 @@ public class QuadraticCategoryPartitionTest {
 
             System.out.flush();
             System.setOut(old);
+
+            List<Double> actualImaginaryVals = new ArrayList<>();
 
             double discrmin = b*b - (4 * a * c);
 
@@ -197,12 +203,12 @@ public class QuadraticCategoryPartitionTest {
                             actualReal = Double.parseDouble(
                                 right.substring(0, sign).trim()
                             );
-                            actualImaginary = Double.parseDouble(
+                            actualImaginary = parseImaginary(
                                 right.substring(sign + 1).trim()
                             );
 
                         } else { // only an imaginary, positive or negative
-                            actualImaginary = Double.parseDouble(right.trim());
+                            actualImaginary = parseImaginary(right.trim());
                         }
 
                     } else {
@@ -215,10 +221,10 @@ public class QuadraticCategoryPartitionTest {
                             String iString = negParts[negParts.length - 1];
 
                             actualReal = Double.parseDouble(rString);
-                            actualImaginary = Double.parseDouble(iString);
+                            actualImaginary = parseImaginary(iString);
 
                         } else {
-                            actualImaginary = Double.parseDouble(right.trim());
+                            actualImaginary = parseImaginary(right.trim());
                         }
                     }
                 } // end main for
@@ -289,6 +295,21 @@ public class QuadraticCategoryPartitionTest {
                 thrownException.getClass(),
                 "Threw incorrect exception or otherwise."
             );
+        }
+    }
+
+
+    // helper function to cover the edge case of when the coefficient of the
+    // imaginare number is -1 or +1. In which case the digit is omitted and
+    // thereby unparseable directly by parseDouble.
+    private static double parseImaginary(String iString) {
+        iString = iString.trim();
+        if (iString.equals("")) {
+            return 1.0;
+        } else if (iString.equals("-")) {
+            return -1.0;
+        } else {
+            return Double.parseDouble(iString);
         }
     }
 

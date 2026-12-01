@@ -1,9 +1,8 @@
 /*
  * QuadraticTest.java
  *
- * Most tests included are metamorphic, because these are not systematically
- * or automatically recognized and generated. Each metamorphic test contains a
- * docstring which describes the relation being tested.
+ * Each metamorphic test contains a docstring which describes the relation
+ * being tested.
  *
  * NOTE:
  * Certain tests fail because of discovered errors in DateHelper.java.

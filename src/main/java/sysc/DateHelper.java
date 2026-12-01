@@ -13,6 +13,13 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
+// Import to replace android.text.format.DateUtils
+import java.text.SimpleDateFormat;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.Locale;
+
 /**
  * Created by kosh20111 on 10/7/2015.
  * <p>
@@ -54,28 +61,38 @@ public class DateHelper {
     /**
      * @return hh:mm a || dd MMM hh:mm a
      */
-    // public static String prettifyDate(long timestamp) {
-    //     SimpleDateFormat dateFormat;
-    //     if (DateUtils.isToday(timestamp)) {
-    //         dateFormat = new SimpleDateFormat("hh:mm a", Locale.getDefault());
-    //     } else {
-    //         dateFormat = new SimpleDateFormat("dd MMM hh:mm a", Locale.getDefault());
-    //     }
-    //     return dateFormat.format(timestamp);
-    // }
+    public static String prettifyDate(long timestamp) {
+        SimpleDateFormat dateFormat;
+
+        ZoneId zone = ZoneId.systemDefault();
+        LocalDate date = Instant.ofEpochMilli(timestamp)
+            .atZone(zone)
+            .toLocalDate();
+
+        if (date.equals(LocalDate.now(zone))) {
+            dateFormat = new SimpleDateFormat("hh:mm a", Locale.getDefault());
+        } else {
+            dateFormat = new SimpleDateFormat("dd MMM hh:mm a", Locale.getDefault());
+        }
+        return dateFormat.format(timestamp);
+    }
 
     /**
      * @return hh:mm a || dd MMM hh:mm a
      */
-    // public static String prettifyDate(String timestamp) {
-    //     SimpleDateFormat dateFormat;
-    //     if (DateUtils.isToday(Long.parseLong(timestamp))) {
-    //         dateFormat = new SimpleDateFormat("hh:mm a", Locale.getDefault());
-    //     } else {
-    //         dateFormat = new SimpleDateFormat("dd MMM hh:mm a", Locale.getDefault());
-    //     }
-    //     return dateFormat.format(Long.parseLong(timestamp));
-    // }
+    public static String prettifyDate(String timestamp) {
+        SimpleDateFormat dateFormat;
+        ZoneId zone = ZoneId.systemDefault();
+        LocalDate date = Instant.ofEpochMilli(Long.parseLong(timestamp))
+            .atZone(zone)
+            .toLocalDate();
+        if (date.equals(LocalDate.now(zone))) {
+            dateFormat = new SimpleDateFormat("hh:mm a", Locale.getDefault());
+        } else {
+            dateFormat = new SimpleDateFormat("dd MMM hh:mm a", Locale.getDefault());
+        }
+        return dateFormat.format(Long.parseLong(timestamp));
+    }
 
     /**
      * @return dd/MM/yyyy
