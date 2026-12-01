@@ -23,78 +23,13 @@ from allpairspy import AllPairs
 
 # project imports
 from ArgType import ArgType
+from utils import match_type
 
 class TestGenerator:
 
     def write_tests(self, out_filename, frames):
         with open(out_filename, "w") as file:
             json.dump(frames, file, indent=4)
-
-
-    def match_type(self, arg_type):
-
-        test_cases = []
-
-        match arg_type:
-
-            case ArgType.DOUBLE:
-                test_cases = [-10.0, 0.0 , 10.0]
-
-            case ArgType.DOUBLESTR:
-                test_cases = [
-                    "-10.0",
-                     "0.0",
-                      "10.0",
-                      "invalid"
-                  ]
-
-            case ArgType.LONG:
-                test_cases = [
-                    -1,
-                    0,
-                    1720875040000,
-                ]
-
-            case ArgType.LONGSTR:
-                test_cases = [
-                    "-1",
-                    "0",
-                    "1720875040000",
-                ]
-
-            case ArgType.DATEFORMATS:
-                test_cases = [
-                    "D_YYMMDD",
-                    "D_DDMMyy",
-                    "D_YYMMDD_N",
-                    "D_DDMMyy_N",
-                    "D_YYMMDDHHMMA_N",
-                    "D_DDMMyyHHMMA_N",
-                    "S_YYMMDD",
-                    "S_DDMMyy",
-                    "S_YYMMDDHHMMA",
-                    "S_DDMMyyHHMMA",
-                    "D_YYYYMMDD_N"
-                ]
-
-            case ArgType.DATEFORMATSPARSEABLE:
-                test_cases = [
-                    "D_DDMMyy",
-                    "S_DDMMyy",
-                ]
-
-            case ArgType.DATETIMESTR:
-                test_cases = [
-                    "20-10-25",
-                ]
-
-            case _:
-                test_cases = [
-                    "20-10-25",
-                ]
-
-        return test_cases
-
 
     def category_partition_solver(self, data):
 
@@ -106,7 +41,7 @@ class TestGenerator:
 
             arg_order.append(arg_name)
 
-            test_cases = self.match_type(arg_t)
+            test_cases = match_type(arg_t)
 
             possible_vals.append(test_cases)
 
@@ -140,7 +75,7 @@ class TestGenerator:
         for arg_name, arg_t in data.items():
 
             test_cases = []
-            test_cases = self.match_type(arg_t)
+            test_cases = match_type(arg_t)
             arg_order.append(arg_name)
 
             possible_vals.append(test_cases)

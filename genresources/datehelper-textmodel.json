@@ -6,8 +6,8 @@
         },
         "throws": []
     },
-    "getDateOnly1": {
-        "function_name": "getDateOnly",
+    "getDateOnlyString": {
+        "function_name": "getDateString",
         "argtypes" : {
             "time": "longStr"
         },
@@ -18,12 +18,10 @@
                 "argtypes" : {
             "time": "long"
         },
-        "cf_relations": [],
-        "out_relation": [],
         "throws": []
     },
-    "getDateAndTime1": {
-        "function_name": "getDateAndTime",
+    "getDateAndTimeString": {
+        "function_name": "getDateAndTimeString",
         "argtypes" : {
             "time": "longStr"
         },
@@ -36,31 +34,75 @@
         },
         "throws": []
     },
-    "getDaysBetweenTwoDates": {
-        "function_name": "getDaysBetweenTwoDates",
+    "getDaysBetweenTwoDate": {
+        "function_name": "getDaysBetweenTwoDate",
         "argtypes" : {
-            "old": "DateTimeString",
-            "newDate": "DateTimeString",
-            "dateFormats": "DateFormats"
+            "old": "DateOnlyStrParseable"
         },
         "throws": "ParseException"
     },
-    "getHoursBetweenTwoDates": {
-        "function_name": "getHoursBetweenTwoDates",
+    "getHoursBetweenTwoDate": {
+        "function_name": "getHoursBetweenTwoDate",
         "argtypes" : {
-            "old": "DateTimeString",
-            "newDate": "DateTimeString",
-            "dateFormats": "DateFormats"
+            "old": "DateOnlyStrParseable"
         },
         "throws": "ParseException"
     },
-    "getMinutesBetweenTwoDates": {
-        "function_name": "getMinutesBetweenTwoDates",
+    "getMinutesBetweenTwoDate": {
+        "function_name": "getMinutesBetweenTwoDate",
         "argtypes" : {
-            "old": "DateTimeString",
-            "newDate": "DateTimeString",
-            "dateFormats": "DateFormats"
+            "old": "DateOnlyStrParseable"
         },
         "throws": "ParseException"
+    },
+    "getDateFromDays": {
+        "function_name": "getDateFromDays",
+        "argtypes" : {
+            "numOfDays": "int"
+        },
+        "throws": ""
+    },
+    "parseDate": {
+        "function_name": "parseDate",
+        "argtypes" : {
+            "date": "DateOnlyStrParseable"
+        },
+        "throws": ""
+    },
+    "parseAnyDate": {
+        "function_name": "parseAnyDate",
+        "argtypes" : {
+            "date": "DateStrParseable"
+        },
+        "throws": ""
+    },
+    "getDesiredFormat": {
+        "function_name": "getDesiredFormat",
+        "argtypes" : {
+            "formats": "DateFormats"
+        },
+        "throws": ""
+    },
+    "getDesiredFormatWithDate": {
+        "function_name": "getDesiredFormatWithDate",
+        "argtypes" : {
+            "formats": "DateFormats",
+            "date": "long"
+        },
+        "throws": ""
+    },
+    "prettifyDateLong": {
+        "function_name": "prettifyDateLong",
+        "argtypes" : {
+            "timestamp": "long"
+        },
+        "throws": ""
+    },
+    "prettifyDateString": {
+        "function_name": "prettifyDateString",
+        "argtypes" : {
+            "timestamp": "longStr"
+        },
+        "throws": ""
     }
 }

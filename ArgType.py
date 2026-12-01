@@ -33,12 +33,18 @@ from enum import Enum
 
 class ArgType(str, Enum):
 
-    DATETIMESTR = "DateTimeString"
+    DATECOMPONENTFORMAT = "DateComponentFormat"
+    DATESTR = "DateStr"
+    DATESTRDEFAULTFORMAT = "DateStrDefaultFormat"
+    DATESTRPARSEABLE = "DateStrParseable"
+    DATEONLYSTRPARSEABLE = "DateOnlyStrParseable"
+    DATESTRPARSEABLE_ALT = "DateStrParseableAlt"
     DATETIMESTRFORMAT = "DateTimeStringAsFormat"
     DATEFORMATS = "DateFormats"
-    DATEFORMATSPARSEABLE = "DateFormatsParseable"
+    DATETIMEFORMATSPARSEABLE = "DateTimeFormatsParseable"
     DOUBLE = "Double"
     DOUBLESTR = "DoubleString"
     LONG = "long"
     LONGSTR = "longStr"
     INT = "int"
+    TIMEFORMAT = "TimeFormat"
