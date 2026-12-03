@@ -1,4 +1,25 @@
 [
   { "dateStr": "20-10-25", "expectedFormat": "D_DDMMyy" },
-  { "dateStr": "20/10/25", "expectedFormat": "S_DDMMyy" }
+  { "dateStr": "20/10/25", "expectedFormat": "S_DDMMyy" },
+  { "dateStr": "20-Oct-25", "expectedFormat": "D_DDMMyy_N" },
+  { "dateStr": "20-Oct-25, 12:00AM", "expectedFormat": "D_DDMMyyHHMMA_N" },
+  { "dateStr": "20/10/25, 12:00AM", "expectedFormat": "S_DDMMyyHHMMA" },
+  { "dateStr": "20/Oct/25, 12:00AM", "expectedFormat": "S_DDMMyyHHMMA_N" },
+  { "dateStr": "20-10-2025", "expectedFormat": "D_DDMMYYYY" },
+  { "dateStr": "20-10-2025, 12:00AM", "expectedFormat": "D_DDMMYYYYHHMMA" },
+  { "dateStr": "20-Oct-2025", "expectedFormat": "D_DDMMYYYY_N" },
+  { "dateStr": "20-Oct-2025, 12:00AM", "expectedFormat": "D_DDMMYYYYHHMMA_N" },
+  { "dateStr": "20/10/2025", "expectedFormat": "S_DDMMYYYY" },
+  { "dateStr": "20/10/2025, 12:00AM", "expectedFormat": "S_DDMMYYYYHHMMA" },
+  { "dateStr": "20/Oct/2025, 12:00AM", "expectedFormat": "S_DDMMYYYYHHMMA_N" },
+  { "dateStr": "20-Oct-25, 12:00:00AM", "expectedFormat": "D_DDMMyyHHMMSSA_N" },
+  { "dateStr": "20/10/25, 12:00:00AM", "expectedFormat": "S_DDMMyyHHMMSSA" },
+  { "dateStr": "20/Oct/25, 12:00:00AM", "expectedFormat": "S_DDMMyyHHMMSSA_N" },
+  { "dateStr": "20-10-2025, 12:00:00AM", "expectedFormat": "D_DDMMYYYYHHMMSSA" },
+  { "dateStr": "20-Oct-2025, 12:00:00AM", "expectedFormat": "D_DDMMYYYYHHMMSSA_N" },
+  { "dateStr": "20/10/2025, 12:00:00AM", "expectedFormat": "S_DDMMYYYYHHMMSSA" },
+  { "dateStr": "12:00AM", "expectedFormat": "HHMMA" },
+  { "dateStr": "12:00", "expectedFormat": "HHMM" },
+  { "dateStr": "12:00:00AM", "expectedFormat": "HHMMSSA" },
+  { "dateStr": "12:00:00", "expectedFormat": "HHMMSS" }
 ]

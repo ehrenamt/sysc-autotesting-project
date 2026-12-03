@@ -4,35 +4,33 @@
         "argtypes" : {
             "time": "long"
         },
-        "throws": []
+        "combinatorial_argtypes" : {
+            "time": "long"
+        }
     },
     "getDateOnlyString": {
         "function_name": "getDateString",
         "argtypes" : {
             "time": "longStr"
-        },
-        "throws": []
+        }
     },
     "getDateAndTime0": {
         "function_name": "getDateAndTime",
                 "argtypes" : {
             "time": "long"
-        },
-        "throws": []
+        }
     },
     "getDateAndTimeString": {
         "function_name": "getDateAndTimeString",
         "argtypes" : {
             "time": "longStr"
-        },
-        "throws": []
+        }
     },
     "getTimeOnly": {
         "function_name": "getTimeOnly",
         "argtypes" : {
             "time": "long"
-        },
-        "throws": []
+        }
     },
     "getDaysBetweenTwoDate": {
         "function_name": "getDaysBetweenTwoDate",
@@ -80,29 +78,25 @@
         "function_name": "getDesiredFormat",
         "argtypes" : {
             "formats": "DateFormats"
-        },
-        "throws": ""
+        }
     },
     "getDesiredFormatWithDate": {
         "function_name": "getDesiredFormatWithDate",
         "argtypes" : {
             "formats": "DateFormats",
             "date": "long"
-        },
-        "throws": ""
+        }
     },
     "prettifyDateLong": {
         "function_name": "prettifyDateLong",
         "argtypes" : {
             "timestamp": "long"
-        },
-        "throws": ""
+        }
     },
     "prettifyDateString": {
         "function_name": "prettifyDateString",
         "argtypes" : {
             "timestamp": "longStr"
-        },
-        "throws": ""
+        }
     }
 }

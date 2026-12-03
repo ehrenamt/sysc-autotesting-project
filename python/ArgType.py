@@ -35,10 +35,8 @@ class ArgType(str, Enum):
 
     DATECOMPONENTFORMAT = "DateComponentFormat"
     DATESTR = "DateStr"
-    DATESTRDEFAULTFORMAT = "DateStrDefaultFormat"
     DATESTRPARSEABLE = "DateStrParseable"
     DATEONLYSTRPARSEABLE = "DateOnlyStrParseable"
-    DATESTRPARSEABLE_ALT = "DateStrParseableAlt"
     DATETIMESTRFORMAT = "DateTimeStringAsFormat"
     DATEFORMATS = "DateFormats"
     DATETIMEFORMATSPARSEABLE = "DateTimeFormatsParseable"
@@ -47,4 +45,20 @@ class ArgType(str, Enum):
     LONG = "long"
     LONGSTR = "longStr"
     INT = "int"
-    TIMEFORMAT = "TimeFormat"
+
+
+
+class CombinatorialArgType(str, Enum):
+
+    DATECOMPONENTFORMAT = "DateComponentFormat"
+    DATESTR = "DateStr"
+    DATESTRPARSEABLE = "DateStrParseable"
+    DATEONLYSTRPARSEABLE = "DateOnlyStrParseable"
+    DATETIMESTRFORMAT = "DateTimeStringAsFormat"
+    DATEFORMATS = "DateFormats"
+    DATETIMEFORMATSPARSEABLE = "DateTimeFormatsParseable"
+    DOUBLE = "Double"
+    DOUBLESTR = "DoubleString"
+    LONG = "long"
+    LONGSTR = "longStr"
+    INT = "int"

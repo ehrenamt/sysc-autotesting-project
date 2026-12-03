@@ -3,10 +3,7 @@ AI LABEL: No AI was used in this file.
 --------------------------------------------------------------------------------
 generator.py
 
-(Interim)
-
-Implementation of an automated test-case generator based on simple JSON
-models.
+Implementation of an automated test-case generator based on simple JSON models.
 --------------------------------------------------------------------------------
 """
 
@@ -22,8 +19,8 @@ import time
 from allpairspy import AllPairs
 
 # project imports
-from ArgType import ArgType
-from utils import match_type
+from python.ArgType import ArgType
+from python.utils import match_type, match_type_combinatorial
 
 class TestGenerator:
 
@@ -60,6 +57,10 @@ class TestGenerator:
         # all combinations
         arg_product = product(*possible_vals)
 
+        # guard | combinations only needed if more than one parameter
+        if len(possible_vals) > 1:
+            arg_product = list(AllPairs(possible_vals))
+
         for combination in arg_product:
             frames.append(dict(zip(arg_order, combination)))
 
@@ -75,25 +76,26 @@ class TestGenerator:
         for arg_name, arg_t in data.items():
 
             test_cases = []
-            test_cases = match_type(arg_t)
+            test_cases = match_type_combinatorial(arg_t)
             arg_order.append(arg_name)
-
             possible_vals.append(test_cases)
 
-        # pairwise_seen = set()
         arg_product = product(*possible_vals)
 
-        # guard | combinations only needed if more than one parameter
-        if len(possible_vals) > 1:
-            arg_product = list(AllPairs(possible_vals))
-
+        # For one- and two-argument methods, all-pairs is equivalent to pairwise
+        # combinations. However, three-argument pairwise combinations would not
+        # sufficiently cover the interactions we'd like to test (may result in
+        # discriminant == 0 never being reached) and as such we decided to
+        # perform all-combinations testing in order to guarantee that certain
+        # branches are taken. No methods have more than 3 methods so for this
+        # project it is feasibe.
         for combination in arg_product:
             frames.append(dict(zip(arg_order, combination)))
 
         return frames
 
 
-    def generate_combinatorial(self, target: str):
+    def generate_combinatorial_frames(self, target: str):
 
         with open(target, "r", encoding="utf-8") as file:
             model = json.load(file)
@@ -129,7 +131,9 @@ class TestGenerator:
         print("BEGIN \t test frame generation for DateHelper")
 
         start = time.perf_counter()
-        self.generate_combinatorial("./genresources/datehelper-textmodel.json")
+        self.generate_combinatorial_frames(
+            "./genresources/datehelper-textmodel.json"
+        )
 
         self.generate_category_partition_frames(
             "./genresources/datehelper-textmodel.json"
@@ -138,7 +142,9 @@ class TestGenerator:
         print("END \t test frame generation for DateHelper")
         print("BEGIN \t test frame generation for Quadratic")
 
-        self.generate_combinatorial("./genresources/quadratic-textmodel.json")
+        self.generate_combinatorial_frames(
+            "./genresources/quadratic-textmodel.json"
+        )
 
         self.generate_category_partition_frames(
             "./genresources/quadratic-textmodel.json"
