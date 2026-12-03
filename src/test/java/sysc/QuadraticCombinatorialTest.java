@@ -149,17 +149,26 @@ public class QuadraticCombinatorialTest {
         @org.junitpioneer.jupiter.json.Property("c") double c
     ) {
 
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        PrintStream printStream = new PrintStream(baos);
+        PrintStream old = System.out;
+
+        System.setOut(printStream);
+
         try {
-
-            ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            PrintStream printStream = new PrintStream(baos);
-            PrintStream old = System.out;
-
-            System.setOut(printStream);
 
             // reason for calling this first is that it will throw for
             // bad values, and we don't need to error-check the oracle for this
             Quadratic.solveQuadratic(a, b, c);
+
+        } catch (Exception thrownException) {
+            assertEquals(
+                ArithmeticException.class,
+                thrownException.getClass(),
+                "Threw incorrect exception or otherwise."
+            );
+
+        } finally {
 
             String outputString = baos.toString();
 
@@ -173,6 +182,7 @@ public class QuadraticCombinatorialTest {
                 double sqrt = Math.sqrt(-1 * discrmin);
                 double expectedReal = (-1*b)/(2*a);
                 double expectedImaginary = sqrt/(2*a);
+                double expectedImaginaryC = expectedImaginary;
 
                 double actualReal = Double.NaN;
                 double actualImaginary = Double.NaN;
@@ -185,40 +195,70 @@ public class QuadraticCombinatorialTest {
 
                     right = right.substring(0, right.length() - 1);
 
-                    // this is specifically checking if the imaginary part
-                    // is negative or positive
-                    int sign = right.lastIndexOf("+");
+                    expectedImaginaryC = parts[0].trim().equals("x1")
+                        ? expectedImaginary : -expectedImaginary;
 
-                    if (sign >= 0) {
-
-                        // if there is a space, we expect a real portion
-                        if (right.contains(" ")) {
-
-                            actualReal = Double.parseDouble(
-                                right.substring(0, sign).trim()
-                            );
-                            actualImaginary = Double.parseDouble(
-                                right.substring(sign + 1).trim()
-                            );
-
-                        } else { // only an imaginary, positive or negative
-                            actualImaginary = Double.parseDouble(right.trim());
-                        }
-
+                    // horrible if loop but otherwise would probably need to
+                    // rewrite the entire complex parser. Due to the funny case
+                    // of double minus signs in the output of solveQuadratic.
+                    if (right.startsWith("--")) {
+                        actualImaginary = parseImaginary(right.substring(2));
+                    } else if (right.isEmpty() || right.equals("-")) {
+                        actualImaginary = parseImaginary(right);
                     } else {
 
-                        if (right.contains(" ")) {
+                        // this is specifically checking if the imaginary part
+                        // is negative or positive
+                        int sign = right.lastIndexOf("+");
 
-                            String[] negParts = right.trim().split("\\s+");
+                        if (sign >= 0) {
 
-                            String rString = negParts[0];
-                            String iString = negParts[negParts.length - 1];
+                            // if there is a space, we expect a real portion
+                            if (right.contains(" ")) {
 
-                            actualReal = Double.parseDouble(rString);
-                            actualImaginary = Double.parseDouble(iString);
+                                actualReal = Double.parseDouble(
+                                    right.substring(0, sign).trim()
+                                );
+                                actualImaginary = parseImaginary(
+                                    right.substring(sign + 1).trim()
+                                );
+
+                            } else { // only an imaginary, positive or negative
+                                actualImaginary = parseImaginary(right.trim());
+                            }
 
                         } else {
-                            actualImaginary = Double.parseDouble(right.trim());
+
+                            if (right.contains(" ")) {
+                                String[] negParts = right.trim().split("\\s+");
+
+                                // yikes
+                                if (expectedReal == 0.0) {
+                                    actualImaginary = Double.parseDouble(negParts[negParts.length - 1]);
+
+                                    if (negParts[0].equals("-")) {
+                                        actualImaginary = -actualImaginary;
+                                    }
+                                } else {
+                                    String rString = negParts[0];
+                                    String iString = negParts[negParts.length - 1];
+
+                                    actualReal = Double.parseDouble(rString);
+
+                                    if (!Double.isNaN(actualImaginary)) { actualImaginary = Double.parseDouble(iString); }
+
+                                    if (negParts[1].equals("-")) {
+                                        actualImaginary = -actualImaginary;
+                                    } else {
+                                        actualImaginary = Double.parseDouble(right.trim());
+                                    }
+                                }
+
+                            } else {
+                                actualImaginary = Double.parseDouble(right.trim());
+                            }
+
+
                         }
                     }
                 } // end main for
@@ -235,7 +275,8 @@ public class QuadraticCombinatorialTest {
                 }
 
                 boolean imaginaryWithinError =
-                    Math.abs(actualImaginary - expectedImaginary) < ERROR ? true : false;
+                    Math.abs(actualImaginary - expectedImaginaryC) < ERROR
+                        ? true : false;
 
                 assertTrue(imaginaryWithinError);
 
@@ -282,14 +323,22 @@ public class QuadraticCombinatorialTest {
                     assertTrue(x2WithinErr);
                 }
             }
-
-        } catch (Exception thrownException) {
-            assertEquals(
-                ArithmeticException.class,
-                thrownException.getClass(),
-                "Threw incorrect exception or otherwise."
-            );
         }
     } // testCombinatorialSolveQuadratic
+
+
+    // helper function to cover the edge case of when the coefficient of the
+    // imaginare number is -1 or +1. In which case the digit is omitted and
+    // thereby unparseable directly by parseDouble.
+    private static double parseImaginary(String iString) {
+        iString = iString.trim();
+        if (iString.equals("")) {
+            return 1.0;
+        } else if (iString.equals("-")) {
+            return -1.0;
+        } else {
+            return Double.parseDouble(iString);
+        }
+    }
 
 }
