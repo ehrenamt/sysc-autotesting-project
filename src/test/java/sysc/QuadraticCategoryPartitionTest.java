@@ -1,5 +1,12 @@
 /*
- * QuadraticTest.java
+ * QuadraticCategoryPartitionTest.java
+ *
+ * Use of AI statement: AI was used to demonstrate how to use
+ * java.io.ByteArrayInputStream in combination with InputStream. The role of AI
+ * was limited to examples of using java.io.ByteArrayInputStream to write to
+ * general programs accepting inputs from standard input. AI was not used to
+ * write or design these tests.
+ * The specific AI model used as a free license of GPT-6 Luna.
 */
 package sysc;
 
@@ -10,17 +17,12 @@ import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
 
 // JUnit imports
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.api.Test;
 import org.junitpioneer.jupiter.json.JsonClasspathSource;
 import org.junitpioneer.jupiter.json.Property;
 

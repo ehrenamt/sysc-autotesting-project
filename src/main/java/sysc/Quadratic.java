@@ -7,8 +7,9 @@
  * error and other conditions is detected where possible and computation is aborted. A mixed approach is used in place of the Quadratic Formula to avoid
  * subtractive cancellation. Newton's Method is used to compute the square root.
  *
- * Modifications for SYSC 5105:
- * Replaced all occurrences of "Precision with "ArithmeticException"
+ * Modifications for SYSC5105 project:
+ * - Replaced all occurrences of NotEnoughPrecisionException with
+ *   a standard ArithmeticException. Program logic is unchanged.
  */
 
 

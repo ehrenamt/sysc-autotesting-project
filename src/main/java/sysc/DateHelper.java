@@ -1,10 +1,12 @@
-// Modifications for testing:
-// Removed TimePickerDialog, DatePickerDialog methods & associated imports
-//  due to Android requirements.
+/*
+ * Modifications for SYSC5105 project:
+ * - Removed TimePickerDialog, DatePickerDialog methods.
+ * - Rewrote prettifyDate(long) and prettifyDate(String) to remove
+ *   Android.textDateUtils dependency and instead use java.timeLocalDate.
+ * - Removed all Android pacakges imports.
+ */
 
 package sysc;
-
-// import android.text.format.DateUtils;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;

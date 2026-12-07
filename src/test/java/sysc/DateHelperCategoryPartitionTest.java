@@ -1,5 +1,10 @@
 /*
  * DateHelperCategoryPartitionTest.java
+ *
+ * Use of AI statement: AI was used to assist in how to use java.time.Instant
+ * in combination with LocalDate and ZoneId. The role of AI was limited to
+ * examples of using java.time.Instant and AI was not used to write or design
+ * these tests. The specific AI model used as a free license of GPT-6 Luna.
 */
 
 package sysc;
@@ -7,24 +12,20 @@ package sysc;
 // Java inbuilt imports
 import java.io.ByteArrayOutputStream;           // examining std error
 import java.io.PrintStream;                     // examining std error
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.time.format.DateTimeFormatter;
 import java.time.Instant;
 import java.time.LocalDate;                     // for oracles
 import java.time.ZoneId;
 import java.util.Calendar;
-import java.util.Date;
 import java.util.Locale;
 import java.util.Map;
 
 // JUnit imports
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junitpioneer.jupiter.json.Property;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junitpioneer.jupiter.json.JsonClasspathSource;
 
@@ -333,12 +334,7 @@ public class DateHelperCategoryPartitionTest {
     ) {
         if (!date.equals("NODATE")) {
 
-            // String correctF = formatToString.get(dateFormats.getDateFormat());
             DateFormats df = stringToFormatObj.get(date);
-            // System.out.println(date);
-
-            // System.out.println(df.getDateFormat());
-            // Long expectedTS = 1_760_918_400_000L;
             Long expectedTS = 1_760_932_800_000L;
             Long actualTS = DateHelper.parseDate(date, df);
 

@@ -1,5 +1,12 @@
 /*
- * QuadraticTest.java
+ * QuadraticMetamorphicTest.java
+ *
+ * Use of AI statement: AI was used to demonstrate how to use
+ * java.io.ByteArrayInputStream in combination with InputStream. The role of AI
+ * was limited to examples of using java.io.ByteArrayInputStream to write to
+ * general programs accepting inputs from standard input. AI was not used to
+ * write or design these tests.
+ * The specific AI model used as a free license of GPT-6 Luna.
 */
 package sysc;
 
@@ -161,7 +168,7 @@ public class QuadraticMetamorphicTest {
 
 
     /*
-     * Testing for a linear relation:
+     * Testing for a constant relation:
      * The seed is the two roots s1 and s2 of a given call to main() which results in two
      * valid roots.
      * The follow-up input is calculated by multiplying the cofficients a, b,
@@ -302,7 +309,7 @@ public class QuadraticMetamorphicTest {
      * a' = a
      * b' = (2 * a * n) + b
      * c' = c + (b * n) + (a * n * n)
-     * Passing a', b' and c' into main() yields f1 and f2 such that f1 < s1 - n
+     * Passing a', b' and c' into main() yields f1 and f2 such that f1 = s1 - n
      * and f2 = s2 - n.
      */
     @Test

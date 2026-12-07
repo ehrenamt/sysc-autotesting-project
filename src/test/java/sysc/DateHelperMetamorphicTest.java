@@ -1,14 +1,11 @@
 /*
- * QuadraticTest.java
+ * DateHelperMetamorphicTest.java
  *
  * Each metamorphic test contains a docstring which describes the relation
  * being tested.
  *
- * NOTE:
- * Certain tests fail because of discovered errors in DateHelper.java.
- * These failing tests will cause pitest to fail.
- * Comment out the failing tests (as shown in the test report) in order to run
- * pitest and view the pitest report.
+ * Use of AI statement: AI was not used to generate the code in this file, nor
+ * generating the metamorphic relations we test.
 */
 
 package sysc;
@@ -16,10 +13,7 @@ package sysc;
 // Java inbuilt imports
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.time.Instant;
 import java.time.LocalDate;                     // for oracles
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.Calendar;
 import java.util.Date;
@@ -48,8 +42,8 @@ public class DateHelperMetamorphicTest {
     /*
      * Testing for a symmetric relation:
      * Given a constant time (seed) in format F, a conversion to G and then back
-     * to F will result in the same value as the format F for all formats in
-     * DateFormats which contain a date but not a time.
+     * to F will result in the same value as the format F for all
+     * parseable formats in DateFormats which contain a date but not a time.
      */
     @Test
     void testMetamorphicDateFormatSymmetry() {
@@ -96,9 +90,6 @@ public class DateHelperMetamorphicTest {
      * parseAnyDate into a Long. The follow-up is passing format F and the seed
      * into getDesiredFormat to produce f1. f1 and the original date should be
      * equal.
-     * NOTE: This fails when supplying an ambiguous date with an expected
-     * format... will need to redo or rethink
-     *
      */
     @ParameterizedTest
     @JsonClasspathSource("DateFormatTestCases.json")
@@ -108,19 +99,13 @@ public class DateHelperMetamorphicTest {
     ) {
 
         // seeds are taken from the supplied JSON file.
-
         Long seedTime = DateHelper.parseAnyDate(seed);
 
         // follow-up
-
-        var expectedFormatV =
-          DateHelper.DateFormats.valueOf(expectedFormat);
+        DateFormats expectedFormatV = DateFormats.valueOf(expectedFormat);
 
         String reformatted =
             DateHelper.getDesiredFormat(expectedFormatV, seedTime);
-
-        // System.out.println(seed);
-        // System.out.println(reformatted);
 
         assertEquals(seed, reformatted);
     }
@@ -182,7 +167,10 @@ public class DateHelperMetamorphicTest {
 
     /**
      * Testing for a constant relation:
-     * Passing an initial date D1 to getDateOnly()
+     * The seed s is a given datetime string. We call getDateOnly() with s.
+     * The follow-up s' is the seed modified by changing the hour of the day.
+     * The call to getDateOnly() with s should equal the call to getDateOnly()
+     * with s'.
      */
     @Test
     void testMetamorphicDateOnlyConstant() {
@@ -215,8 +203,11 @@ public class DateHelperMetamorphicTest {
 
 
     /**
-     * Testing for a constant relation:
-     * Passing an initial date D1 to getDateOnly()
+     * Testing for a changing relation:
+     * The seed s is a UNIX timestamp produced by a calendar object.
+     * The follow-up s' modifies the original object by changing the time.
+     * The results of calling getDateAndTime() with s and s' must differ
+     * (a change in a UNIX timstamp implies a change in its string format).
      */
     @Test
     void testMetamorphicDateAndTimeChange() {
@@ -238,13 +229,7 @@ public class DateHelperMetamorphicTest {
         String seedDateTime = DateHelper.getDateAndTime(seed);
         String followDateTime = DateHelper.getDateAndTime(followup);
 
-        // String seedDateTimeFromString =
-        //    DateHelper.getDateAndTime(Long.toString(seed));
-        // String followDateTimeFromString =
-        //  DateHelper.getDateAndTime(Long.toString(followup));
-
         assertNotEquals(seedDateTime, followDateTime);
-        // assertNotEquals(seedDateTimeFromString, followDateTimeFromString);
     }
 
 
@@ -325,6 +310,15 @@ public class DateHelperMetamorphicTest {
     }
 
 
+    /*
+     * Testing for a changing relation:
+     * The seed is two different UNIX time stamps s1 and s2. Call
+     * getHoursBetweenTwoDate with s1 and s2 to achieve the result r.
+     * The follow-up case consists of s1' and s2' where
+     * s1' = s1 and s2' = s2 + n, where n is at least 3_600_000L (one hour in
+     * milliseconds). Call getHoursBetweenTwoDate with s1' and s2' to achieve
+     * the result r'. This relation states r != r'.
+     */
     @Test
     void testMetamorphicHoursDiffChange() {
 
@@ -353,6 +347,15 @@ public class DateHelperMetamorphicTest {
     }
 
 
+    /*
+     * Testing for a changing relation:
+     * The seed is two different UNIX time stamps s1 and s2. Call
+     * getDaysBetweenTwoDate with s1 and s2 to achieve the result r.
+     * The follow-up case consists of s1' and s2' where
+     * s1' = s1 and s2' = s2 + n, where n is at least one day in milliseconds.
+     * Call getDaysBetweenTwoDate with s1' and s2' to achieve
+     * the result r'. This relation states r != r'.
+     */
     @Test
     void testMetamorphicDateFromDaysDiffSymmetry() {
 
