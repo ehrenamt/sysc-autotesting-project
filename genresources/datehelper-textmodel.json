@@ -36,43 +36,37 @@
         "function_name": "getDaysBetweenTwoDate",
         "argtypes" : {
             "old": "DateOnlyStrParseable"
-        },
-        "throws": "ParseException"
+        }
     },
     "getHoursBetweenTwoDate": {
         "function_name": "getHoursBetweenTwoDate",
         "argtypes" : {
             "old": "DateOnlyStrParseable"
-        },
-        "throws": "ParseException"
+        }
     },
     "getMinutesBetweenTwoDate": {
         "function_name": "getMinutesBetweenTwoDate",
         "argtypes" : {
             "old": "DateOnlyStrParseable"
-        },
-        "throws": "ParseException"
+        }
     },
     "getDateFromDays": {
         "function_name": "getDateFromDays",
         "argtypes" : {
             "numOfDays": "int"
-        },
-        "throws": ""
+        }
     },
     "parseDate": {
         "function_name": "parseDate",
         "argtypes" : {
             "date": "DateOnlyStrParseable"
-        },
-        "throws": ""
+        }
     },
     "parseAnyDate": {
         "function_name": "parseAnyDate",
         "argtypes" : {
             "date": "DateStrParseable"
-        },
-        "throws": ""
+        }
     },
     "getDesiredFormat": {
         "function_name": "getDesiredFormat",

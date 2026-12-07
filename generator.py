@@ -9,7 +9,7 @@ Implementation of an automated test-case generator based on simple JSON models.
 
 # Python standard library imports
 import io
-from itertools import cycle, product
+from itertools import product
 import os
 import json
 import sys
@@ -42,23 +42,13 @@ class TestGenerator:
 
             possible_vals.append(test_cases)
 
-        # each value once
-        # max_possible_values = max(len(vallist) for vallist in possible_vals)
-        # cycles = [cycle(val) for val in possible_vals]
-        # for _ in range(max_possible_values):
-        #     temp = []
-        #
-        #     for vallist in cycles:
-        #         temp.append(next(vallist))
-        #
-        #     frame = dict(zip(arg_order, temp))
-        #     frames.append(frame)
-
-        # all combinations
         arg_product = product(*possible_vals)
 
-        # guard | combinations only needed if more than one parameter
+        # Implements Pair-Wise Coverage (PWC): A value from each block for
+        # each characteristic must be combined with a value from every block for
+        # each other characteristic.
         if len(possible_vals) > 1:
+            # guard | combinations only needed if more than one parameter
             arg_product = list(AllPairs(possible_vals))
 
         for combination in arg_product:

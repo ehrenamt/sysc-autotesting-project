@@ -1,3 +1,12 @@
+"""
+AI statement: No AI was used in this file.
+--------------------------------------------------------------------------------
+utils.py
+
+Helpers to assign test inputs based on argument type.
+--------------------------------------------------------------------------------
+"""
+# Python standard library imports
 import time
 
 # project imports
@@ -11,27 +20,27 @@ def match_type(arg_t):
     match arg_t:
 
         case ArgType.DOUBLE:
-            test_cases = [-10.0, 0.0 , 10.0, 1720870000, 0.000001]
+            test_cases = [-4.0, 0.0 , 2.0, 2251087436, 0.000001]
 
         case ArgType.DOUBLESTR:
             test_cases = [
                 "-10.0",
                 "0.0",
                 "10.0",
-                "1720870000",
+                "2251087436",
                 "0.000001",
                 "invalid"
               ]
 
         case ArgType.INT:
-            test_cases = [-5, 0, 20]
+            test_cases = [-1, 0, 1]
 
         case ArgType.LONG:
             test_cases = [
                 # satifies today, positive sign
                 int(time.time_ns() // 1_000_000),
                 -1720875040000, # satisfies past, negative sign
-                1720875040000, # satisfies future, positive sign
+                int((time.time_ns() // 1_000_000) + 86_400_000), # satisfies future, positive sign
                 0, # satisfies zero sign, past
             ]
 
@@ -204,10 +213,10 @@ def match_type_combinatorial(arg_t):
     match arg_t:
 
         case ArgType.DOUBLE:
-            test_cases = [-4.0, 0.0, 4.0]
+            test_cases = [-4.0, 0.0, 2.0]
 
         case ArgType.DOUBLESTR:
-            test_cases = ["-4.0", "0.0", "4.0", "invalid"]
+            test_cases = ["-4.0", "0.0", "2.0", "invalid"]
 
         case ArgType.INT:
             test_cases = [-5, 0, 20]
